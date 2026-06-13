@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;family=Caveat:wght@500;600&amp;family=Public+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root { --type-title: 64px; --type-subtitle: 40px; --type-body: 32px; --type-small: 26px; --pad-top: 90px; --pad-bottom: 80px; --pad-x: 110px; --gap-title: 44px; --gap-item: 26px; }
+    html, body { margin: 0; padding: 0; height: 100%; background: #26231E; }
+    input { outline: none; }
+  </style>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="./firebase-config.js"></script>
+  <script src="./deck-stage.js"></script>
+</helmet>
+
+<x-import component-from-global-scope="deck-stage" width="1920" height="1080" hint-size="100%,100%" data-uneditable="">
+
+  <!-- 01 · TITLE -->
+  <section data-label="Title" data-screen-label="01 Title" data-speaker-notes="Welcome. Set the frame: this is about options within constraints, not evangelism. Point out the AI disclosure chip — transparency from minute one." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:row; align-items:center; gap:100px; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box; overflow:hidden;">
+    <div style="flex:1; display:flex; flex-direction:column; align-items:flex-start;">
+      <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:36px;">A Faculty Workshop · University of Mississippi</div>
+      <h1 style="font-size:124px; font-weight:500; line-height:1.0; letter-spacing:-0.02em; margin:0 0 36px;">Analog Learning</h1>
+      <p style="font-size:var(--type-subtitle); font-style:italic; line-height:1.35; color:#4A463E; margin:0 0 56px; max-width:820px;">Exploring the options faculty have within real resource constraints — in the age of AI.</p>
+      <div style="display:flex; align-items:baseline; gap:28px; margin-bottom:32px;">
+        <span style="font-size:34px; font-weight:600;">Marc Watkins</span>
+        <span style="font-size:var(--type-small); color:#6F6A60;">AI Institute · Oxford, MS</span>
+      </div>
+      <div style="display:inline-flex; align-items:center; gap:14px; border:1.5px solid #A33B2E; border-radius:999px; padding:12px 28px; font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:#A33B2E;">AI Disclosure · Built with Claude — see final slide</div>
+      <div style="display:flex; align-items:center; gap:13px; margin-top:26px; font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60; max-width:760px;"><span style="width:14px; height:14px; border-radius:50%; background:#A33B2E; flex-shrink:0;"></span>Interactive throughout — your answers save to this device, and download as a visual summary at the end.</div>
+    </div>
+    <div style="width:600px; flex-shrink:0; display:flex; flex-direction:column; align-items:center;">
+      <img src="https://mwatkins03-netizen.github.io/AI-Awareness-Workshop-Claude-Design-/assets/img/workshop.jpg" alt="Faculty working together during an AI Institute session" style="width:100%; display:block; border:14px solid #FFFDF8; box-shadow:0 18px 44px rgba(38,35,30,0.20); box-sizing:border-box; transform:rotate(1.5deg);">
+      <div style="font-family:'Caveat',cursive; font-size:32px; color:#6F6A60; margin-top:26px; transform:rotate(-1deg);">Faculty Development · Oxford, MS</div>
+    </div>
+  </section>
+
+  <!-- 02 · GROUND RULES -->
+  <section data-label="Ground Rules" data-screen-label="02 Ground Rules" data-speaker-notes="Disarm the room. Acknowledge AI fatigue out loud. Nothing in this workshop asks anyone to become an enthusiast." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:56px;">Ground Rules</div>
+    <blockquote style="font-size:56px; font-style:italic; font-weight:400; line-height:1.32; margin:0 0 44px; max-width:1500px;">“We don’t need faculty who fear AI, or faculty who evangelize it. We need faculty who can think clearly about it — and teach students to do the same.”</blockquote>
+    <div style="font-family:'Public Sans',sans-serif; font-size:var(--type-small); color:rgba(247,243,236,0.6); margin-bottom:72px;">— UM AI Institute, “What Does Teaching Mean Now?”</div>
+    <p style="font-size:var(--type-body); line-height:1.5; color:rgba(247,243,236,0.85); margin:0; max-width:1320px;">Bring your skepticism — it’s welcome here. Nothing today requires new budget, new software, or new enthusiasm.</p>
+  </section>
+
+  <!-- 03 · WHERE WE STAND -->
+  <section data-label="Where We Stand" data-screen-label="03 Where We Stand" data-speaker-notes="Interactive: in person, ask for hands at each point and tap the line for the room; online, share your screen or let participants open the deck and click. The spread IS the point — every position is represented." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Before We Begin</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 30px;">Where We Stand</h2>
+    <p style="font-size:var(--type-body); line-height:1.45; margin:0; max-width:1350px;">Most workshops about AI assume a room full of converts. This one doesn’t — so let’s see who’s actually here.</p>
+    <div style="font-family:'Caveat',cursive; font-size:38px; color:#A33B2E; margin-top:44px;">Click the line where you stand today ↓</div>
+    <div onClick="{{ addDot }}" style="position:relative; width:100%; height:260px; cursor:crosshair; margin-top:10px;">
+      <div style="position:absolute; left:0; right:0; top:50%; border-top:3px solid #26231E;"></div>
+      <div style="position:absolute; left:0; top:calc(50% - 12px); width:3px; height:24px; background:#26231E;"></div>
+      <div style="position:absolute; left:50%; top:calc(50% - 12px); width:3px; height:24px; background:#26231E;"></div>
+      <div style="position:absolute; right:0; top:calc(50% - 12px); width:3px; height:24px; background:#26231E;"></div>
+      <div style="position:absolute; left:0; top:calc(50% + 34px); font-family:'Public Sans',sans-serif; font-size:var(--type-small); color:#6F6A60;">Deeply skeptical</div>
+      <div style="position:absolute; left:50%; transform:translateX(-50%); top:calc(50% + 34px); font-family:'Public Sans',sans-serif; font-size:var(--type-small); color:#6F6A60;">Cautiously curious</div>
+      <div style="position:absolute; right:0; top:calc(50% + 34px); font-family:'Public Sans',sans-serif; font-size:var(--type-small); color:#6F6A60;">Already experimenting</div>
+      <sc-for list="{{ dots }}" as="dot" hint-placeholder-count="0">
+        <span style="position:absolute; left: {{ dot.left }}; top: {{ dot.top }}; width:26px; height:26px; border-radius:50%; background:#A33B2E; box-shadow:0 3px 8px rgba(38,35,30,0.3); transform:translate(-50%,-50%); pointer-events:none;"></span>
+      </sc-for>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:8px;">
+      <span onClick="{{ clearDots }}" style="font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60; text-decoration:underline; cursor:pointer;">clear the line</span>
+      <div style="display:flex; align-items:center; gap:9px; font-family:'Public Sans',sans-serif; font-size:22px; color:#6F6A60;">
+        <span style="width:11px; height:11px; border-radius:50%; background:{{ syncDotColor }};"></span>
+        {{ syncLabel }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · TODAY'S PATH -->
+  <section data-label="Today's Path" data-screen-label="04 Today's Path" data-speaker-notes="Four parts, roughly 10–12 minutes each plus the activity. Note that part three is a proposal, not a mandate." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Agenda</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 var(--gap-title);">Today’s Path</h2>
+    <div style="width:100%; display:flex; flex-direction:column;">
+      <div style="display:flex; align-items:baseline; gap:48px; border-top:1.5px solid #C9C2B4; padding:34px 0;">
+        <span style="font-size:54px; color:#A33B2E; width:90px; flex-shrink:0;">01</span>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span style="font-size:38px; font-weight:600;">AI as a Topic of Inquiry</span>
+          <span style="font-size:28px; color:#6F6A60;">What to do Monday — without new tools or new policies</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:48px; border-top:1.5px solid #C9C2B4; padding:34px 0;">
+        <span style="font-size:54px; color:#A33B2E; width:90px; flex-shrink:0;">02</span>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span style="font-size:38px; font-weight:600;">Preserving Learning</span>
+          <span style="font-size:28px; color:#6F6A60;">Analog strategies that cost nothing and protect the thinking</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:48px; border-top:1.5px solid #C9C2B4; padding:34px 0;">
+        <span style="font-size:54px; color:#A33B2E; width:90px; flex-shrink:0;">03</span>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span style="font-size:38px; font-weight:600;">The Focus Classroom</span>
+          <span style="font-size:28px; color:#6F6A60;">One institutional possibility — one day a week, not all or nothing</span>
+        </div>
+      </div>
+      <div style="display:flex; align-items:baseline; gap:48px; border-top:1.5px solid #C9C2B4; border-bottom:1.5px solid #C9C2B4; padding:34px 0;">
+        <span style="font-size:54px; color:#A33B2E; width:90px; flex-shrink:0;">04</span>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span style="font-size:38px; font-weight:600;">Workshop Activity</span>
+          <span style="font-size:28px; color:#6F6A60;">Sort your own course, and leave with a commitment card</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · PART ONE HEADER -->
+  <section data-label="Part One" data-screen-label="05 Part One" data-speaker-notes="Transition: the first part needs no room, no budget — just a willingness to put AI itself on the syllabus as a question." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:var(--pad-top) var(--pad-x) 110px; box-sizing:border-box; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-40px; right:70px; font-size:430px; line-height:1; font-weight:500; color:transparent; -webkit-text-stroke:2px rgba(247,243,236,0.25);">01</div>
+    <div style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:30px;">Part One</div>
+    <h2 style="font-size:92px; font-weight:500; line-height:1.05; letter-spacing:-0.015em; margin:0 0 30px;">AI as a Topic of Inquiry</h2>
+    <p style="font-size:var(--type-body); font-style:italic; color:rgba(247,243,236,0.7); margin:0;">Not a tool to adopt or ban — a subject worth real scrutiny.</p>
+  </section>
+
+  <!-- 06 · CONTROVERSIAL TOPIC -->
+  <section data-label="Controversial Topic" data-screen-label="06 Controversial Topic" data-speaker-notes="Lean into the honesty: nobody has best practices yet. That's not a crisis — it's room for faculty judgment, which is the one resource every department still has." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part One · AI as a Topic of Inquiry</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 var(--gap-title);">Teaching AI as a Controversial Topic</h2>
+    <div style="display:flex; flex-direction:column; gap:48px; max-width:1480px;">
+      <div style="display:flex; gap:40px; align-items:baseline;">
+        <span style="font-family:'Caveat',cursive; font-size:48px; color:#A33B2E; width:60px; flex-shrink:0;">1.</span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span style="font-size:40px; font-weight:600;">There are no established best practices yet.</span>
+          <span style="font-size:29px; color:#6F6A60; line-height:1.45;">Anyone who claims otherwise is selling something. The uncertainty is honest — and it’s room to maneuver.</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:40px; align-items:baseline;">
+        <span style="font-family:'Caveat',cursive; font-size:48px; color:#A33B2E; width:60px; flex-shrink:0;">2.</span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span style="font-size:40px; font-weight:600;">Treat AI as a topic of critical inquiry.</span>
+          <span style="font-size:29px; color:#6F6A60; line-height:1.45;">Students learn about it and with it — the way we’d teach any contested subject in our disciplines.</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:40px; align-items:baseline;">
+        <span style="font-family:'Caveat',cursive; font-size:48px; color:#A33B2E; width:60px; flex-shrink:0;">3.</span>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <span style="font-size:40px; font-weight:600;">The goal is a defensible stance.</span>
+          <span style="font-size:29px; color:#6F6A60; line-height:1.45;">Not compliance, not enthusiasm — a position students can argue for, and revise when the ground shifts.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · MATERIALS FOR CRITICAL CONVERSATION -->
+  <section data-label="Session One Materials" data-screen-label="07 Session One Materials" data-speaker-notes="Both documents are classroom-ready Google docs from the AI Institute site. Encourage faculty to copy and adapt them for their own discipline." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part One · AI as a Topic of Inquiry</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 var(--gap-title);">Materials for Critical Conversation</h2>
+    <div style="display:flex; gap:44px; width:100%;">
+      <div style="flex:1; background:#FFFDF8; border:1.5px solid #C9C2B4; box-shadow:0 12px 28px rgba(38,35,30,0.08); padding:52px 56px; display:flex; flex-direction:column; gap:20px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Session One · Handout</span>
+        <span style="font-size:42px; font-weight:600; line-height:1.15;">Provocative Scenarios</span>
+        <span style="font-size:28px; color:#6F6A60; line-height:1.45;">Short, uncomfortable situations designed to spark critical conversations about AI — ready for any discussion section.</span>
+        <a href="https://docs.google.com/document/d/1x3IU7BQREc2q73tBxkE6lHkPZGdCP_fbmPFFkQBEXRc/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; color:#1B2A4A; margin-top:8px;">Open the document ↗</a>
+      </div>
+      <div style="flex:1; background:#FFFDF8; border:1.5px solid #C9C2B4; box-shadow:0 12px 28px rgba(38,35,30,0.08); padding:52px 56px; display:flex; flex-direction:column; gap:20px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Session One · Exercise</span>
+        <span style="font-size:42px; font-weight:600; line-height:1.15;">AI’s Role in Your Discipline</span>
+        <span style="font-size:28px; color:#6F6A60; line-height:1.45;">A sorting exercise that asks where — if anywhere — AI belongs in the actual work of your field.</span>
+        <a href="https://docs.google.com/document/d/1J0FL3VND6M1uFoGCYQFiP2fk__Hi-5mtjJ-XPbTc70I/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; color:#1B2A4A; margin-top:8px;">Open the document ↗</a>
+      </div>
+    </div>
+    <div style="font-family:'Caveat',cursive; font-size:36px; color:#6F6A60; margin-top:44px;">Both are Google docs — copy them, gut them, make them yours.</div>
+  </section>
+
+  <!-- 08 · PART TWO HEADER -->
+  <section data-label="Part Two" data-screen-label="08 Part Two" data-speaker-notes="Transition to the analog strategies — the heart of the workshop. Emphasis on zero-cost." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:var(--pad-top) var(--pad-x) 110px; box-sizing:border-box; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-40px; right:70px; font-size:430px; line-height:1; font-weight:500; color:transparent; -webkit-text-stroke:2px rgba(247,243,236,0.25);">02</div>
+    <div style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:30px;">Part Two</div>
+    <h2 style="font-size:92px; font-weight:500; line-height:1.05; letter-spacing:-0.015em; margin:0 0 30px;">Preserving Learning</h2>
+    <p style="font-size:var(--type-body); font-style:italic; color:rgba(247,243,236,0.7); margin:0;">Strategies that protect the thinking — before AI ever enters the room.</p>
+  </section>
+
+  <!-- 09 · THE CASE FOR ANALOG -->
+  <section data-label="The Case for Analog" data-screen-label="09 The Case for Analog" data-speaker-notes="Frame analog as a balance question, not nostalgia or resistance. This is the thesis of the whole deck." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part Two · Preserving Learning</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 56px;">The Case for Analog</h2>
+    <p style="font-size:52px; font-weight:400; line-height:1.3; margin:0 0 52px; max-width:1560px;">Analog learning isn’t nostalgia. It’s a balance question: <em style="color:#A33B2E;">which skills do students need to build before AI ever enters the room?</em></p>
+    <p style="font-size:var(--type-body); line-height:1.5; color:#6F6A60; margin:0; max-width:1380px;">Many of us are exploring analog practice alongside new technology. The work is keeping the thinking where it belongs: with the student.</p>
+  </section>
+
+  <!-- 10 · STRATEGIES WITHIN REACH -->
+  <section data-label="Strategies Within Reach" data-screen-label="10 Strategies Within Reach" data-speaker-notes="Three strategies from Session Two of the Institute. Pause on the $0 line — it lands with resource-strapped departments." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part Two · Preserving Learning</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 var(--gap-title);">Strategies Within Reach</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:60px; width:100%;">
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <span style="font-size:40px; font-weight:600; padding-bottom:18px; border-bottom:3px solid #A33B2E;">Oral exams</span>
+        <span style="font-size:29px; color:#6F6A60; line-height:1.5;">Ten minutes of conversation may reveal more than ten pages of polished prose. No proctoring software required. However, this still requires thinking about accomodations and scaffolding learning so it isn't an all or nothing assessment..</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <span style="font-size:40px; font-weight:600; padding-bottom:18px; border-bottom:3px solid #A33B2E;">Structured discussion</span>
+        <span style="font-size:29px; color:#6F6A60; line-height:1.5;">Prepared-for, assessed, and difficult for students to outsource. The oldest classroom technology there is, but it is hard to scale in large lecture classes..</span>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:20px;">
+        <span style="font-size:40px; font-weight:600; padding-bottom:18px; border-bottom:3px solid #A33B2E;">Semester-long portfolios</span>
+        <span style="font-size:29px; color:#6F6A60; line-height:1.5;">Thinking that accumulates on paper, in one place, over fifteen weeks. But this also requires a great deal of effort and structured feedback on the instructor's part.</span>
+      </div>
+    </div>
+    <div style="font-family:'Caveat',cursive; font-size:40px; color:#A33B2E; margin-top:80px;">Combined cost of everything on this slide: $0 However, the extra labor demands on faculty to deal with AI through analog means are enormous.</div>
+  </section>
+
+  <!-- 11 · CLASSROOM-READY MATERIALS -->
+  <section data-label="Classroom-Ready Materials" data-screen-label="11 Classroom-Ready Materials" data-speaker-notes="Five concrete, named practices from Session Two. Each card links to a ready-to-copy Google doc. Pick one or two to narrate, don't read all five." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:80px var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:24px;">Part Two · Preserving Learning</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 40px;">Classroom-Ready Materials</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px; width:100%;">
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:38px 40px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A33B2E;">Maha Bali</span>
+        <span style="font-size:33px; font-weight:600; line-height:1.2;">Playful Confessions</span>
+        <span style="font-size:26px; color:#6F6A60; line-height:1.4;">Getting students talking honestly about how they actually used AI.</span>
+        <a href="https://docs.google.com/document/d/1pwr75H9jb-cZo2JVSLZnRalssTC7cq4o2gU1CvHXmF4/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; color:#1B2A4A; margin-top:auto;">Open ↗</a>
+      </div>
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:38px 40px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A33B2E;">Mark Marino</span>
+        <span style="font-size:33px; font-weight:600; line-height:1.2;">The Analog Sandwich</span>
+        <span style="font-size:26px; color:#6F6A60; line-height:1.4;">Analog thinking wrapped around an AI-assisted middle.</span>
+        <a href="https://docs.google.com/document/d/1Ar0byY8WdV-eXHwfSvPo9bNNszlL-iPdfXZjHp_Le4o/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; color:#1B2A4A; margin-top:auto;">Open ↗</a>
+      </div>
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:38px 40px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A33B2E;">Danielle Carr</span>
+        <span style="font-size:33px; font-weight:600; line-height:1.2;">“How to Take Notes in This Class”</span>
+        <span style="font-size:26px; color:#6F6A60; line-height:1.4;">A syllabus-ready guide that makes note-taking the pedagogy.</span>
+        <a href="https://docs.google.com/document/d/11ETAoN1hYcXcRE8fLISFU2tUXNz9RPev5TN5MMzEwZA/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; color:#1B2A4A; margin-top:auto;">Open ↗</a>
+      </div>
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:38px 40px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A33B2E;">Assignment Design</span>
+        <span style="font-size:33px; font-weight:600; line-height:1.2;">Oral Histories &amp; Interviews</span>
+        <span style="font-size:26px; color:#6F6A60; line-height:1.4;">Assignments built on listening to a living person — work AI can’t sit in for.</span>
+        <a href="https://docs.google.com/document/d/1-Rk80OkX6-GW4o7Tzu9XB5_-AIE9jiMoFnOj_bS4UZg/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; color:#1B2A4A; margin-top:auto;">Open ↗</a>
+      </div>
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:38px 40px; display:flex; flex-direction:column; gap:14px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:#A33B2E;">Assessment Design</span>
+        <span style="font-size:33px; font-weight:600; line-height:1.2;">Process-Based Workbooks</span>
+        <span style="font-size:26px; color:#6F6A60; line-height:1.4;">Deconstructing Calculus &amp; Drafted — grade the thinking, not just the product.</span>
+        <a href="https://docs.google.com/document/d/11d0pgMhpWSSmOgwE3LoFLio1PPt2-iijARgRUGpnLDo/edit?usp=sharing" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; color:#1B2A4A; margin-top:auto;">Open ↗</a>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; padding:30px;">
+        <span style="font-family:'Caveat',cursive; font-size:36px; color:#6F6A60; transform:rotate(-2deg); text-align:center;">All five are collected again on the resources slide →</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · IN-CLASS WRITING -->
+  <section data-label="In-Class Writing" data-screen-label="12 In-Class Writing" data-speaker-notes="The Seitz episode is the strongest single story for skeptics: a veteran writing professor, not a technologist, who moved writing into the classroom for pedagogical reasons that predate AI. Recommend the full 45 minutes." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:row; align-items:center; gap:90px; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="flex:1.15; display:flex; flex-direction:column; align-items:flex-start;">
+      <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part Two · From the Field</div>
+      <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 40px;">In-Class Writing</h2>
+      <p style="font-size:31px; line-height:1.5; margin:0 0 30px;">UVA English professor James Seitz offered a workshop with a title built to raise eyebrows: <em>“How Students Can Do All Their Writing in the Classroom.”</em></p>
+      <p style="font-size:31px; line-height:1.5; color:#6F6A60; margin:0;">It isn’t a return to blue books. Seitz has spent years moving writing into class time — teaching writing as a way of thinking, and changing students’ relationship with it. AI sharpened the reasons; it didn’t invent them.</p>
+    </div>
+    <div style="width:640px; flex-shrink:0; background:#1B2A4A; color:#F7F3EC; padding:60px 64px; box-shadow:0 18px 44px rgba(38,35,30,0.22); display:flex; flex-direction:column; gap:24px;">
+      <div style="display:flex; align-items:center; gap:24px;">
+        <div style="width:76px; height:76px; border:3px solid #F7F3EC; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; flex-shrink:0;">▶</div>
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(247,243,236,0.6);">Intentional Teaching</span>
+      </div>
+      <span style="font-size:42px; font-weight:600; line-height:1.2;">In-Class Writing with James Seitz</span>
+      <span style="font-family:'Public Sans',sans-serif; font-size:26px; color:rgba(247,243,236,0.65);">Episode 85 · 45 min · with Derek Bruff</span>
+      <a href="https://podcasts.apple.com/sv/podcast/in-class-writing-with-james-seitz/id1651034975?i=1000754419422" target="_blank" style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; color:#F7F3EC;">Listen on Apple Podcasts ↗</a>
+    </div>
+  </section>
+
+  <!-- 13 · WHAT'S ALREADY IN THE ROOM -->
+  <section data-label="Already in the Room" data-screen-label="13 Already in the Room" data-speaker-notes="Live tally: ask for a show of hands per practice and tap + for each. The point: the room already owns most of the analog toolkit — this isn't new work, it's named work." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:70px var(--pad-x) 60px; box-sizing:border-box;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; width:100%;">
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:22px;">Part Two · A Quick Inventory</div>
+        <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0;">What’s Already in the Room</h2>
+      </div>
+      <div style="font-family:'Caveat',cursive; font-size:36px; color:#A33B2E; max-width:560px; text-align:right;">Call them out — tap ＋ for every hand that goes up</div>
+    </div>
+    <div style="width:100%; margin-top:36px; display:flex; flex-direction:column;">
+      <sc-for list="{{ tallyRows }}" as="row" hint-placeholder-count="8">
+        <div style="display:flex; align-items:center; gap:30px; border-top:1px solid #C9C2B4; padding:14px 0;">
+          <div onClick="{{ bumpTally }}" data-key="{{ row.key }}" style="width:58px; height:58px; border:2px solid #26231E; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; line-height:1; cursor:pointer; user-select:none; flex-shrink:0; background:#FFFDF8;" style-hover="background:#1B2A4A; color:#F7F3EC; border-color:#1B2A4A;">+</div>
+          <span style="font-size:30px; width:480px; flex-shrink:0;">{{ row.label }}</span>
+          <div style="flex:1; display:flex; align-items:center; gap:22px;">
+            <div style="height:26px; background:#1B2A4A; width: {{ row.bar }}; transition:width 0.3s ease;"></div>
+            <span style="font-family:'Public Sans',sans-serif; font-size:28px; font-weight:700;">{{ row.count }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; width:100%; margin-top:20px;">
+      <span onClick="{{ resetTally }}" style="font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60; text-decoration:underline; cursor:pointer;">reset the tally</span>
+      <div style="display:flex; align-items:center; gap:9px; font-family:'Public Sans',sans-serif; font-size:22px; color:#6F6A60;">
+        <span style="width:11px; height:11px; border-radius:50%; background:{{ syncDotColor }};"></span>
+        {{ syncLabel }}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 · PART THREE HEADER -->
+  <section data-label="Part Three" data-screen-label="14 Part Three" data-speaker-notes="Transition: from what individual faculty can do, to what an institution could offer. This is a proposal to think with, not a finished plan." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:var(--pad-top) var(--pad-x) 110px; box-sizing:border-box; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-40px; right:70px; font-size:430px; line-height:1; font-weight:500; color:transparent; -webkit-text-stroke:2px rgba(247,243,236,0.25);">03</div>
+    <div style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:30px;">Part Three</div>
+    <h2 style="font-size:92px; font-weight:500; line-height:1.05; letter-spacing:-0.015em; margin:0 0 30px;">The Focus Classroom</h2>
+    <p style="font-size:var(--type-body); font-style:italic; color:rgba(247,243,236,0.7); margin:0;">One institutional possibility — sketched, not built.</p>
+  </section>
+
+  <!-- 15 · A ROOM BUILT FOR ATTENTION -->
+  <section data-label="A Room Built for Attention" data-screen-label="15 A Room Built for Attention" data-speaker-notes="Let the sketch breathe. Walk the room through it: hard-wired stations with no outside connection on the edges, round discussion tables in the middle, a whiteboard. The modesty of the intervention is the selling point." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:70px 90px 56px; box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:22px;">Part Three · The Focus Classroom</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 32px;">A Room Built for Attention</h2>
+    <div style="flex:1; min-height:0; width:100%; background:#FFFEFA; border:1px solid #D8D2C4; box-shadow:0 12px 30px rgba(38,35,30,0.10); display:flex; align-items:center; justify-content:center; padding:18px; box-sizing:border-box;">
+      <img src="assets/focus-classroom-wide.png" alt="Concept sketch of a focus classroom: circular discussion tables in the center, hard-wired computer stations with no external connection along the walls" style="max-width:100%; max-height:100%; object-fit:contain; display:block;">
+    </div>
+    <p style="font-size:28px; color:#6F6A60; margin:26px 0 0;">Hard-wired stations with no outside connection. Round tables for the talk.</p>
+  </section>
+
+  <!-- 16 · DESIGN PRINCIPLES -->
+  <section data-label="Design Principles" data-screen-label="16 Design Principles" data-speaker-notes="Four principles. Note student well-being: surveys keep finding students who want sanctioned time away from the feed — the room offers it without making it a discipline problem." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:row; align-items:center; gap:80px; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="width:46%; flex-shrink:0; background:#FFFEFA; border:1px solid #D8D2C4; box-shadow:0 12px 30px rgba(38,35,30,0.10); padding:18px; box-sizing:border-box;">
+      <img src="assets/focus-classroom-room.png" alt="Pencil sketch of the focus classroom: round tables in the center, hard-wired computer carrels along the walls, posters reading Focus Think Learn Grow" style="width:100%; display:block;">
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column; align-items:flex-start;">
+      <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:26px;">Part Three · The Focus Classroom</div>
+      <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 40px;">Design Principles</h2>
+      <div style="display:flex; flex-direction:column; gap:30px;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:36px; font-weight:600;">Reduced distraction</span>
+          <span style="font-size:27px; color:#6F6A60; line-height:1.4;">The room does shapes the policy, so the syllabus doesn’t have to do the heavy lifting</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:36px; font-weight:600;">Purposeful design</span>
+          <span style="font-size:27px; color:#6F6A60; line-height:1.4;">Every object in the room earns its place.</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:36px; font-weight:600;">Deep learning</span>
+          <span style="font-size:27px; color:#6F6A60; line-height:1.4;">Long, uninterrupted stretches of reading, writing, and group work.</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-size:36px; font-weight:600;">Student well-being</span>
+          <span style="font-size:27px; color:#6F6A60; line-height:1.4;">A sanctioned break from the feed — one many students quietly want.</span>
+        </div>
+      </div>
+      <div style="font-family:'Caveat',cursive; font-size:36px; color:#A33B2E; margin-top:40px;">hard-wired computers · no internet · no AI</div>
+    </div>
+  </section>
+
+  <!-- 17 · ONE DAY A WEEK -->
+  <section data-label="One Day a Week" data-screen-label="17 One Day a Week" data-speaker-notes="The crucial caveat slide. This is not an all-or-nothing answer to AI and shouldn't be sold as one. Booking the room is like booking a lab: a scheduling decision, not an identity." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part Three · The Focus Classroom</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 40px;">One Day a Week</h2>
+    <p style="font-size:40px; line-height:1.3; margin:0 0 14px; max-width:1560px;">This is not an all-or-nothing answer to AI — and it shouldn’t be sold as one.</p>
+    <p style="font-size:28px; line-height:1.5; color:#6F6A60; margin:0 0 44px; max-width:1480px;">The focus classroom works with the schedule you already teach, plan one session a week for the focus room. Here’s how it might fit into the three most common schedules.</p>
+    <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:32px; width:100%;">
+
+      <!-- MWF model -->
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:36px 38px 38px; display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A33B2E;">MWF</span>
+          <span style="font-size:28px; font-weight:600;">Three meetings a week</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; background:#1B2A4A; color:#F7F3EC;">M</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; border:1.5px solid #E3DDCF; color:#B8B1A2;">T</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; background:#1B2A4A; color:#F7F3EC;">W</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; border:1.5px solid #E3DDCF; color:#B8B1A2;">T</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; background:#A33B2E; color:#F7F3EC;">F</span>
+        </div>
+        <span style="font-size:24px; color:#6F6A60; line-height:1.45;">Keep Mon &amp; Wed for new material; make <b style="color:#A33B2E;">Friday</b> the focus day.</span>
+      </div>
+
+      <!-- Tue/Thu model -->
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:36px 38px 38px; display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A33B2E;">Tue / Thu</span>
+          <span style="font-size:28px; font-weight:600;">Two meetings a week</span>
+        </div>
+        <div style="display:flex; gap:10px;">
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; border:1.5px solid #E3DDCF; color:#B8B1A2;">M</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; background:#1B2A4A; color:#F7F3EC;">T</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; border:1.5px solid #E3DDCF; color:#B8B1A2;">W</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; background:#A33B2E; color:#F7F3EC;">T</span>
+          <span style="width:54px; height:54px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; border:1.5px solid #E3DDCF; color:#B8B1A2;">F</span>
+        </div>
+        <span style="font-size:24px; color:#6F6A60; line-height:1.45;">Teach Tuesday as usual; turn <b style="color:#A33B2E;">Thursday</b> into the focus day.</span>
+      </div>
+
+      <!-- Hybrid model -->
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:36px 38px 38px; display:flex; flex-direction:column; gap:24px;">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A33B2E;">Hybrid</span>
+          <span style="font-size:28px; font-weight:600;">One day in person</span>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <span style="flex:1.4; height:54px; border-radius:27px; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.04em; border:1.5px solid #E3DDCF; color:#B8B1A2;">ONLINE</span>
+          <span style="flex:1; height:54px; border-radius:27px; display:flex; align-items:center; justify-content:center; font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.04em; background:#A33B2E; color:#F7F3EC;">IN&nbsp;PERSON</span>
+        </div>
+        <span style="font-size:24px; color:#6F6A60; line-height:1.45;">The single <b style="color:#A33B2E;">in-person</b> meeting you already hold becomes the focus day.</span>
+      </div>
+
+    </div>
+    <div style="display:flex; gap:48px; align-items:center; margin-top:34px; font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60;">
+      <span style="display:flex; align-items:center; gap:12px;"><span style="width:26px; height:26px; border-radius:50%; background:#1B2A4A;"></span>regular session</span>
+      <span style="display:flex; align-items:center; gap:12px;"><span style="width:26px; height:26px; border-radius:50%; background:#A33B2E;"></span>focus-room session</span>
+    </div>
+  </section>
+
+  <!-- 18 · TWO ROOMS, ONE COURSE -->
+  <section data-label="Two Rooms, One Course" data-screen-label="18 Two Rooms, One Course" data-speaker-notes="The pedagogical heart of the proposal. The focus room only works as half of a rhythm — the other days are deliberately open, with the internet on and digital tools and AI encouraged. The point is not to keep AI out; it is to make sure students can think both with it and without it. Foundation first, then fluency." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:24px;">Part Three · The Focus Classroom</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 26px;">Two Rooms, One Course</h2>
+    <p style="font-size:31px; line-height:1.5; margin:0 0 42px; max-width:1580px; color:#4A463E;">The focus room only works as half of a rhythm. The <b style="color:#26231E;">other</b> days are deliberately open — internet on, digital tools encouraged, AI in the mix.</p>
+    <div style="display:grid; grid-template-columns:1fr auto 1fr; gap:38px; align-items:stretch; width:100%;">
+      <div style="background:#1B2A4A; color:#F7F3EC; padding:46px 50px; display:flex; flex-direction:column; gap:18px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:rgba(247,243,236,0.62);">One day a week · Focus room</span>
+        <span style="font-size:40px; font-weight:600;">Build the foundation</span>
+        <span style="font-size:28px; line-height:1.5; color:rgba(247,243,236,0.85);">No internet, no AI. Deep reading, drafting, and problem-solving. The focus on core skills become the student’s foundation.</span>
+        <span style="margin-top:auto; padding-top:14px; font-family:'Caveat',cursive; font-size:34px; color:#F7F3EC;">offline · analog · theirs</span>
+      </div>
+      <div style="display:flex; align-items:center; justify-content:center; font-size:72px; font-weight:500; color:#A33B2E; font-family:'Newsreader',Georgia,serif;">+</div>
+      <div style="background:#FFFDF8; border:1.5px solid #C9C2B4; padding:46px 50px; display:flex; flex-direction:column; gap:18px;">
+        <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A33B2E;">The other days · Open classroom</span>
+        <span style="font-size:40px; font-weight:600;">Use digital tools responsibly</span>
+        <span style="font-size:28px; line-height:1.5; color:#4A463E;">Internet on, digital tools encouraged, AI in the mix. Students research, iterate, and collaborate — and learn to use these well.</span>
+        <span style="margin-top:auto; padding-top:14px; font-family:'Caveat',cursive; font-size:34px; color:#A33B2E;">online · digital · AI in the mix</span>
+      </div>
+    </div>
+    <p style="font-size:30px; line-height:1.45; margin:38px 0 0; max-width:1660px;"><b>The ultimate goal isn’t keeping AI out.</b> It’s making sure students can think <em>with</em> it and <em>without</em> it.</p>
+  </section>
+
+  <!-- 19 · WHAT A FOCUS DAY MAKES POSSIBLE -->
+  <section data-label="Across the Week" data-screen-label="19 Across the Week" data-speaker-notes="Carry the both/and framing into concrete discipline examples. Each row pairs what the focus day protects with what the open days build using digital tools and AI. Read aloud whichever row matches the room." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:80px var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:22px;">Part Three · The Focus Classroom</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 40px;">Across the Week</h2>
+    <div style="display:grid; grid-template-columns:280px 1fr 1fr; gap:16px; width:100%; align-items:stretch;">
+      <div></div>
+      <div style="background:#1B2A4A; color:#F7F3EC; padding:18px 30px; font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; display:flex; align-items:center; gap:14px;"><span style="width:14px; height:14px; border-radius:50%; background:#F7F3EC;"></span>Focus day · offline</div>
+      <div style="background:#A33B2E; color:#F7F3EC; padding:18px 30px; font-family:'Public Sans',sans-serif; font-size:24px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; display:flex; align-items:center; gap:14px;"><span style="width:14px; height:14px; border-radius:50%; background:#F7F3EC;"></span>Open days · digital + AI</div>
+
+      <div style="display:flex; align-items:center; font-size:30px; font-weight:600;">Writing</div>
+      <div style="background:#EEF1F6; padding:30px 32px; font-size:27px; line-height:1.42;">Full drafting sessions, with the instructor in the room as the writing happens.</div>
+      <div style="background:#FBF4EF; padding:30px 32px; font-size:27px; line-height:1.42;">Revising with feedback tools, sourcing research, and seeing if AI has a place in learning.</div>
+
+      <div style="display:flex; align-items:center; font-size:30px; font-weight:600;">STEM</div>
+      <div style="background:#EEF1F6; padding:30px 32px; font-size:27px; line-height:1.42;">Whiteboard problem sessions and process workbooks, where the steps matter more than the answer.</div>
+      <div style="background:#FBF4EF; padding:30px 32px; font-size:27px; line-height:1.42;">Computational tools, real datasets, and AI tutors to check, extend, and pressure-test the work.</div>
+
+      <div style="display:flex; align-items:center; font-size:30px; font-weight:600; line-height:1.2;">Humanities &amp; social sciences</div>
+      <div style="background:#EEF1F6; padding:30px 32px; font-size:27px; line-height:1.42;">Reading circles, oral histories, and interview practice — work made of attention.</div>
+      <div style="background:#FBF4EF; padding:30px 32px; font-size:27px; line-height:1.42;">Digital archives, transcription, and AI to surface counter-arguments and rival readings.</div>
+    </div>
+    <p style="font-size:28px; line-height:1.45; color:#6F6A60; margin:36px 0 0; max-width:1660px;">Same course, two modes: the focus day protects the thinking; the open days allow students structured time working with a variety of digital tools, including AI..</p>
+  </section>
+
+  <!-- 19 · PART FOUR HEADER -->
+  <section data-label="Part Four" data-screen-label="19 Part Four" data-speaker-notes="Shift the room from listening to working. Two exercises, both usable in person or online." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; padding:var(--pad-top) var(--pad-x) 110px; box-sizing:border-box; position:relative; overflow:hidden;">
+    <div style="position:absolute; top:-40px; right:70px; font-size:430px; line-height:1; font-weight:500; color:transparent; -webkit-text-stroke:2px rgba(247,243,236,0.25);">04</div>
+    <div style="font-family:'Public Sans',sans-serif; font-size:26px; font-weight:600; letter-spacing:0.22em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:30px;">Part Four</div>
+    <h2 style="font-size:92px; font-weight:500; line-height:1.05; letter-spacing:-0.015em; margin:0 0 30px;">Workshop Activity</h2>
+    <p style="font-size:var(--type-body); font-style:italic; color:rgba(247,243,236,0.7); margin:0;">Two exercises — pencil optional, laptop unnecessary.</p>
+  </section>
+
+  <!-- 20 · SORTING YOUR COURSE -->
+  <section data-label="Sorting Your Course" data-screen-label="20 Sorting Your Course" data-speaker-notes="Facilitation: in person, sort as a room and argue out loud — disagreement is the exercise. Online, share your screen or have participants open the deck and drop their three 'protects' in the chat. Allow 10–15 minutes." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:70px var(--pad-x) 60px; box-sizing:border-box;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; width:100%;">
+      <div style="display:flex; flex-direction:column;">
+        <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:22px;">Part Four · Workshop Activity</div>
+        <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0;">Sorting Your Course</h2>
+      </div>
+      <div style="font-family:'Caveat',cursive; font-size:36px; color:#A33B2E; max-width:620px; text-align:right;">Tap each piece of a course to sort it — disagree with your neighbor, that’s the exercise</div>
+    </div>
+    <div style="display:flex; gap:44px; align-items:center; margin-top:34px; font-family:'Public Sans',sans-serif; font-size:25px;">
+      <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; background:#1B2A4A; border-radius:5px;"></span><span><b>Protect</b> — keep it analog</span></div>
+      <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; background:#A33B2E; border-radius:5px;"></span><span><b>Open</b> — AI may belong here</span></div>
+      <div style="display:flex; align-items:center; gap:14px;"><span style="width:30px; height:30px; background:#C29032; border-radius:5px;"></span><span><b>Depends</b> — worth a debate</span></div>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:22px; width:100%; margin-top:32px;">
+      <sc-for list="{{ chips }}" as="chip" hint-placeholder-count="12">
+        <div onClick="{{ cycleSort }}" data-key="{{ chip.key }}" style="background: {{ chip.bg }}; color: {{ chip.fg }}; border: {{ chip.border }}; border-radius:8px; padding:26px 30px; cursor:pointer; user-select:none; display:flex; flex-direction:column; gap:8px; transition:all 0.18s ease;">
+          <span style="font-size:30px; font-weight:600;">{{ chip.label }}</span>
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7;">{{ chip.state }}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex; align-items:baseline; gap:50px; margin-top:28px;">
+      <span onClick="{{ resetSorts }}" style="font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60; text-decoration:underline; cursor:pointer;">reset the board</span>
+      <span style="font-family:'Public Sans',sans-serif; font-size:24px; color:#6F6A60;">Online: share your screen, or drop your three “protects” in the chat.</span>
+    </div>
+  </section>
+
+  <!-- 21 · MY ANALOG COMMITMENT -->
+  <section data-label="Your Workshop To Go" data-screen-label="21 Your Workshop To Go" data-speaker-notes="Close the activity with one concrete commitment per person, then let faculty take everything home. The three buttons build one visual page from all four activities — spectrum, tally, sort, and commitment. Download HTML keeps an editable file; Save as PDF / Print open the browser dialog. Everything is stored locally on their device." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:row; align-items:center; gap:84px; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="width:620px; flex-shrink:0; display:flex; flex-direction:column; align-items:flex-start;">
+      <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:28px;">Part Four · Take It With You</div>
+      <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 28px;">Your Workshop, To Go</h2>
+      <p style="font-size:29px; line-height:1.5; color:#6F6A60; margin:0 0 40px;">Fill in the card, then take everything with you — your place on the spectrum, the room’s tally, your course sort, and your commitment, collected onto one visual page.</p>
+      <div style="display:flex; gap:18px; margin-bottom:24px;">
+        <div onClick="{{ downloadHTML }}" role="button" tabindex="0" style="display:flex; align-items:center; gap:12px; background:#A33B2E; color:#F7F3EC; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; padding:20px 30px; border-radius:9px; cursor:pointer; user-select:none;">↓ HTML</div>
+        <div onClick="{{ savePDF }}" role="button" tabindex="0" style="display:flex; align-items:center; gap:12px; background:#1B2A4A; color:#F7F3EC; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; padding:20px 30px; border-radius:9px; cursor:pointer; user-select:none;">↓ PDF</div>
+        <div onClick="{{ printSummary }}" role="button" tabindex="0" style="display:flex; align-items:center; gap:12px; background:transparent; color:#26231E; border:2px solid #26231E; font-family:'Public Sans',sans-serif; font-size:25px; font-weight:700; padding:18px 30px; border-radius:9px; cursor:pointer; user-select:none;">⎙ Print</div>
+      </div>
+      <span style="font-family:'Public Sans',sans-serif; font-size:23px; color:#8C867A;">Built from your saved answers — nothing leaves your browser.</span>
+    </div>
+    <div style="flex:1; background:#FFFDF8; border:1.5px solid #C9C2B4; box-shadow:0 18px 44px rgba(38,35,30,0.14); padding:64px 72px; display:flex; flex-direction:column; gap:44px;">
+      <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E;">Take-Home Card</div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <label style="font-family:'Public Sans',sans-serif; font-size:25px; color:#6F6A60;">One part of my course I’ll protect:</label>
+        <input value="{{ commitP1 }}" onChange="{{ onCommit }}" data-field="p1" placeholder="…" style="width:100%; box-sizing:border-box; font-family:'Caveat',cursive; font-size:42px; color:#1B2A4A; border:none; border-bottom:2px solid #C9C2B4; background:transparent; padding:6px 4px;">
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <label style="font-family:'Public Sans',sans-serif; font-size:25px; color:#6F6A60;">One analog practice I’ll try this term:</label>
+        <input value="{{ commitP2 }}" onChange="{{ onCommit }}" data-field="p2" placeholder="…" style="width:100%; box-sizing:border-box; font-family:'Caveat',cursive; font-size:42px; color:#1B2A4A; border:none; border-bottom:2px solid #C9C2B4; background:transparent; padding:6px 4px;">
+      </div>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <label style="font-family:'Public Sans',sans-serif; font-size:25px; color:#6F6A60;">One question I’m still holding:</label>
+        <input value="{{ commitP3 }}" onChange="{{ onCommit }}" data-field="p3" placeholder="…" style="width:100%; box-sizing:border-box; font-family:'Caveat',cursive; font-size:42px; color:#1B2A4A; border:none; border-bottom:2px solid #C9C2B4; background:transparent; padding:6px 4px;">
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 · RESOURCES -->
+  <section data-label="Resources" data-screen-label="22 Resources" data-speaker-notes="Everything from today, one slide. The deck itself can be shared — all links are live." style="background:#F7F3EC; color:#26231E; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; align-items:flex-start; padding:80px var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#A33B2E; margin-bottom:24px;">Take It With You</div>
+    <h2 style="font-size:var(--type-title); font-weight:500; line-height:1.08; letter-spacing:-0.01em; margin:0 0 48px;">Resources</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 100px; width:100%;">
+      <div style="display:flex; flex-direction:column; gap:36px;">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">The Series</span>
+          <a href="https://mwatkins03-netizen.github.io/AI-Awareness-Workshop-Claude-Design-/" target="_blank" style="font-size:28px; color:#1B2A4A;">AI Institute — University of Mississippi ↗</a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Session One</span>
+          <a href="https://docs.google.com/document/d/1x3IU7BQREc2q73tBxkE6lHkPZGdCP_fbmPFFkQBEXRc/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Provocative scenarios for critical conversations ↗</a>
+          <a href="https://docs.google.com/document/d/1J0FL3VND6M1uFoGCYQFiP2fk__Hi-5mtjJ-XPbTc70I/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Sorting out AI’s role in your discipline ↗</a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Listening</span>
+          <a href="https://podcasts.apple.com/sv/podcast/in-class-writing-with-james-seitz/id1651034975?i=1000754419422" target="_blank" style="font-size:28px; color:#1B2A4A;">In-Class Writing with James Seitz — Intentional Teaching ↗</a>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:36px;">
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Session Two</span>
+          <a href="https://docs.google.com/document/d/1pwr75H9jb-cZo2JVSLZnRalssTC7cq4o2gU1CvHXmF4/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Maha Bali’s playful confessions ↗</a>
+          <a href="https://docs.google.com/document/d/1Ar0byY8WdV-eXHwfSvPo9bNNszlL-iPdfXZjHp_Le4o/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Mark Marino’s Analog Sandwich ↗</a>
+          <a href="https://docs.google.com/document/d/11ETAoN1hYcXcRE8fLISFU2tUXNz9RPev5TN5MMzEwZA/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Danielle Carr’s “How to Take Notes in This Class” ↗</a>
+          <a href="https://docs.google.com/document/d/1-Rk80OkX6-GW4o7Tzu9XB5_-AIE9jiMoFnOj_bS4UZg/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Oral histories &amp; interviews to resist AI ↗</a>
+          <a href="https://docs.google.com/document/d/11d0pgMhpWSSmOgwE3LoFLio1PPt2-iijARgRUGpnLDo/edit?usp=sharing" target="_blank" style="font-size:28px; color:#1B2A4A;">Process-based workbooks: Deconstructing Calculus &amp; Drafted ↗</a>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#A33B2E;">Writing</span>
+          <a href="https://marcwatkins.substack.com" target="_blank" style="font-size:28px; color:#1B2A4A;">Rhetorica — Marc Watkins on AI &amp; education ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 · ATTRIBUTION & AI DISCLOSURE -->
+  <section data-label="Attribution" data-screen-label="23 Attribution" data-speaker-notes="End on transparency: the disclosure is the same practice we ask of students. Questions and argument welcome." style="background:#1B2A4A; color:#F7F3EC; font-family:'Newsreader', Georgia, serif; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; padding:var(--pad-top) var(--pad-x) var(--pad-bottom); box-sizing:border-box;">
+    <div style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(247,243,236,0.55); margin-bottom:48px;">Attribution &amp; AI Disclosure</div>
+    <div style="font-size:52px; font-weight:500; margin-bottom:20px;">Created and presented by Marc Watkins</div>
+    <div style="font-size:28px; color:rgba(247,243,236,0.7); margin-bottom:72px;">AI Institute · University of Mississippi · writing on AI and education at <a href="https://marcwatkins.substack.com" target="_blank" style="color:#F7F3EC;">Rhetorica</a></div>
+    <div style="border:1.5px solid rgba(247,243,236,0.35); padding:48px 56px; max-width:1520px; display:flex; flex-direction:column; gap:22px;">
+      <span style="font-family:'Public Sans',sans-serif; font-size:24px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:rgba(247,243,236,0.55);">AI Disclosure</span>
+      <p style="font-size:29px; line-height:1.55; margin:0; color:rgba(247,243,236,0.9);">In the spirit of the transparency this workshop teaches: these slides were designed and built collaboratively with Anthropic’s Claude. Marc Watkins directed the work — shaping the argument, reviewing each draft, and making the final calls on content and design. AI assisted the making; a human remained the author.</p>
+    </div>
+  </section>
+
+</x-import>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.TALLY = [
+      { key: 'inclass', label: 'In-class writing days' },
+      { key: 'oral', label: 'Oral exams or vivas' },
+      { key: 'notebooks', label: 'Paper notebooks or journals' },
+      { key: 'discussion', label: 'Graded discussion' },
+      { key: 'bluebooks', label: 'Blue-book exams' },
+      { key: 'whiteboard', label: 'Whiteboard problem sessions' },
+      { key: 'interviews', label: 'Peer interviews' },
+      { key: 'portfolios', label: 'Process portfolios' }
+    ];
+    this.CHIPS = [
+      { key: 'drafts', label: 'First drafts' },
+      { key: 'finals', label: 'Final essays' },
+      { key: 'brainstorm', label: 'Brainstorming' },
+      { key: 'citations', label: 'Citation formatting' },
+      { key: 'reading', label: 'Reading responses' },
+      { key: 'problems', label: 'Problem sets' },
+      { key: 'examprep', label: 'Exam preparation' },
+      { key: 'peer', label: 'Peer review' },
+      { key: 'research', label: 'Research summaries' },
+      { key: 'labs', label: 'Lab reports' },
+      { key: 'posts', label: 'Discussion posts' },
+      { key: 'present', label: 'Presentations' }
+    ];
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('analogLearningDeck.v1')) || {}; } catch (e) {}
+    this.state = {
+      dots: saved.dots || [],
+      tally: saved.tally || {},
+      sorts: saved.sorts || {},
+      commit: saved.commit || {},
+      syncStatus: 'local'
+    };
+    this._dotsRef = null;
+    this._tallyRef = null;
+  }
+
+  componentDidMount() {
+    this.initFirebase();
+  }
+
+  componentWillUnmount() {
+    if (this._dotsRef) this._dotsRef.off();
+    if (this._tallyRef) this._tallyRef.off();
+  }
+
+  initFirebase() {
+    const cfg = window.FIREBASE_CONFIG;
+    if (!cfg || !cfg.apiKey || cfg.apiKey === 'YOUR_API_KEY') return;
+    if (!window.firebase) return;
+    this.setState({ syncStatus: 'connecting' });
+    try {
+      if (!firebase.apps.length) firebase.initializeApp(cfg);
+      const sessionId = (window.WORKSHOP_SESSION || 'analog-workshop-1').replace(/[.#$\/\[\]]/g, '-');
+      const sessionRef = firebase.database().ref('sessions/' + sessionId);
+      this._dotsRef = sessionRef.child('dots');
+      this._tallyRef = sessionRef.child('tally');
+      this._dotsRef.on('value', (snap) => {
+        const val = snap.val();
+        const dots = val ? Object.values(val).filter(Boolean) : [];
+        this.setState({ dots, syncStatus: 'live' });
+      });
+      this._tallyRef.on('value', (snap) => {
+        this.setState({ tally: snap.val() || {} });
+      });
+    } catch (e) {
+      console.warn('Firebase init failed:', e);
+      this.setState({ syncStatus: 'error' });
+    }
+  }
+
+  componentDidUpdate() {
+    try {
+      const { sorts, commit } = this.state;
+      if (this.state.syncStatus !== 'live') {
+        const { dots, tally } = this.state;
+        localStorage.setItem('analogLearningDeck.v1', JSON.stringify({ dots, tally, sorts, commit }));
+      } else {
+        localStorage.setItem('analogLearningDeck.v1', JSON.stringify({ sorts, commit }));
+      }
+    } catch (e) {}
+  }
+
+  addDot = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.max(1.2, Math.min(98.8, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.round(Math.random() * 70 - 35);
+    if (this._dotsRef && this.state.syncStatus === 'live') {
+      this._dotsRef.push({ x, y });
+    } else {
+      this.setState((s) => ({ dots: s.dots.concat([{ x, y }]) }));
+    }
+  };
+
+  clearDots = () => {
+    if (this._dotsRef && this.state.syncStatus === 'live') {
+      this._dotsRef.remove();
+    } else {
+      this.setState({ dots: [] });
+    }
+  };
+
+  bumpTally = (e) => {
+    const k = e.currentTarget.dataset.key;
+    if (this._tallyRef && this.state.syncStatus === 'live') {
+      this._tallyRef.child(k).transaction((n) => (n || 0) + 1);
+    } else {
+      this.setState((s) => {
+        const tally = Object.assign({}, s.tally);
+        tally[k] = (tally[k] || 0) + 1;
+        return { tally };
+      });
+    }
+  };
+
+  resetTally = () => {
+    if (this._tallyRef && this.state.syncStatus === 'live') {
+      this._tallyRef.remove();
+    } else {
+      this.setState({ tally: {} });
+    }
+  };
+
+  cycleSort = (e) => {
+    const k = e.currentTarget.dataset.key;
+    this.setState((s) => {
+      const order = [undefined, 'protect', 'open', 'depends'];
+      const next = order[(order.indexOf(s.sorts[k]) + 1) % 4];
+      const sorts = Object.assign({}, s.sorts);
+      if (next) sorts[k] = next; else delete sorts[k];
+      return { sorts };
+    });
+  };
+
+  resetSorts = () => this.setState({ sorts: {} });
+
+  onCommit = (e) => {
+    const f = e.target.dataset.field;
+    const v = e.target.value;
+    this.setState((s) => ({ commit: Object.assign({}, s.commit, { [f]: v }) }));
+  };
+
+  buildSummaryDoc() {
+    const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const dateStr = new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+
+    const dots = this.state.dots || [];
+    const dotsHtml = dots.map((d) => '<span class="dot" style="left:' + d.x.toFixed(1) + '%"></span>').join('');
+    const spectrumNote = dots.length ? (dots.length + ' mark' + (dots.length > 1 ? 's' : '') + ' placed') : 'No marks placed yet';
+
+    const maxTally = Math.max(1, ...this.TALLY.map((r) => this.state.tally[r.key] || 0));
+    const tallyHtml = this.TALLY.map((r) => {
+      const n = this.state.tally[r.key] || 0;
+      const w = Math.round((n / maxTally) * 100);
+      return '<div class="trow"><span class="tlabel">' + esc(r.label) + '</span><span class="tbarwrap"><span class="tbar" style="width:' + (n ? w : 0) + '%"></span></span><span class="tcount">' + n + '</span></div>';
+    }).join('');
+
+    const cats = { protect: [], open: [], depends: [] };
+    this.CHIPS.forEach((c) => { const s = this.state.sorts[c.key]; if (s && cats[s]) cats[s].push(c.label); });
+    const sortCol = (title, arr, cls) => '<div class="scol ' + cls + '"><h4>' + title + '</h4>' + (arr.length ? arr.map((l) => '<span>' + esc(l) + '</span>').join('') : '<em>—</em>') + '</div>';
+    const sortsHtml = sortCol('Protect', cats.protect, 'c-protect') + sortCol('Open to AI', cats.open, 'c-open') + sortCol('It depends', cats.depends, 'c-depends');
+
+    const c = this.state.commit || {};
+    const commitRow = (q, a) => '<div class="crow"><div class="cq">' + q + '</div><div class="ca">' + (a && a.trim() ? esc(a) : '<em>— not yet written —</em>') + '</div></div>';
+    const commitHtml = commitRow('One part of my course I\u2019ll protect', c.p1)
+      + commitRow('One analog practice I\u2019ll try this term', c.p2)
+      + commitRow('One question I\u2019m still holding', c.p3);
+
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+      + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+      + '<title>Analog Learning — My Workshop Responses</title>'
+      + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+      + '<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Public+Sans:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">'
+      + '<style>'
+      + '*{box-sizing:border-box;} body{margin:0;background:#E9E3D7;color:#26231E;font-family:Newsreader,Georgia,serif;}'
+      + '.page{max-width:860px;margin:0 auto;background:#F7F3EC;min-height:100vh;padding:64px 72px 56px;box-shadow:0 0 40px rgba(0,0,0,0.08);}'
+      + '.kicker{font-family:"Public Sans",sans-serif;font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#A33B2E;}'
+      + 'h1{font-size:48px;font-weight:600;margin:10px 0 8px;letter-spacing:-0.01em;}'
+      + '.meta{font-family:"Public Sans",sans-serif;font-size:15px;color:#6F6A60;margin-bottom:8px;}'
+      + 'section{border-top:1.5px solid #D8D2C4;padding:30px 0 6px;}'
+      + 'h3{font-family:"Public Sans",sans-serif;font-size:14px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#1B2A4A;margin:0 0 22px;}'
+      + '.spectrum{position:relative;height:46px;margin:6px 0 10px;}'
+      + '.spectrum .sline{position:absolute;left:0;right:0;top:50%;border-top:2px solid #26231E;}'
+      + '.spectrum::before,.spectrum::after{content:"";position:absolute;top:calc(50% - 9px);width:2px;height:18px;background:#26231E;}'
+      + '.spectrum::before{left:0;}.spectrum::after{right:0;}'
+      + '.dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#A33B2E;transform:translate(-50%,-50%);box-shadow:0 1px 3px rgba(0,0,0,0.3);}'
+      + '.slabels{display:flex;justify-content:space-between;font-family:"Public Sans",sans-serif;font-size:14px;color:#6F6A60;}'
+      + '.note{font-family:"Public Sans",sans-serif;font-size:13px;color:#8C867A;margin-top:8px;}'
+      + '.trow{display:grid;grid-template-columns:230px 1fr 36px;align-items:center;gap:16px;padding:7px 0;}'
+      + '.tlabel{font-size:18px;}.tbarwrap{height:16px;background:#EAE3D5;border-radius:3px;overflow:hidden;}'
+      + '.tbar{display:block;height:100%;background:#1B2A4A;border-radius:3px;}'
+      + '.tcount{font-family:"Public Sans",sans-serif;font-weight:700;font-size:16px;text-align:right;}'
+      + '.sorts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}'
+      + '.scol h4{font-family:"Public Sans",sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid;}'
+      + '.scol span{display:block;font-size:18px;padding:5px 0;}.scol em{color:#B8B1A2;font-size:18px;}'
+      + '.c-protect h4{color:#1B2A4A;border-color:#1B2A4A;}.c-open h4{color:#A33B2E;border-color:#A33B2E;}.c-depends h4{color:#C29032;border-color:#C29032;}'
+      + '.crow{margin-bottom:22px;}'
+      + '.cq{font-family:"Public Sans",sans-serif;font-size:14px;color:#6F6A60;margin-bottom:4px;}'
+      + '.ca{font-family:Caveat,cursive;font-size:32px;color:#1B2A4A;line-height:1.2;}.ca em{font-family:"Public Sans",sans-serif;font-size:16px;color:#B8B1A2;}'
+      + 'footer{font-family:"Public Sans",sans-serif;font-size:13px;color:#8C867A;border-top:1.5px solid #D8D2C4;margin-top:24px;padding-top:18px;}'
+      + '@media print{body{background:#fff;}.page{box-shadow:none;max-width:none;margin:0;padding:24px 8px;}@page{margin:1.4cm;}}'
+      + '</style></head><body><div class="page">'
+      + '<div class="kicker">Analog Learning · Faculty Workshop</div>'
+      + '<h1>My Workshop Responses</h1>'
+      + '<div class="meta">University of Mississippi · AI Institute · ' + dateStr + '</div>'
+      + '<section><h3>1 · Where I Stand</h3><div class="spectrum"><div class="sline"></div>' + dotsHtml + '</div>'
+      + '<div class="slabels"><span>Deeply skeptical</span><span>Cautiously curious</span><span>Already experimenting</span></div>'
+      + '<div class="note">' + spectrumNote + '</div></section>'
+      + '<section><h3>2 · What\u2019s Already in the Room</h3><div class="tally">' + tallyHtml + '</div></section>'
+      + '<section><h3>3 · Sorting My Course</h3><div class="sorts">' + sortsHtml + '</div></section>'
+      + '<section><h3>4 · My Analog Commitment</h3><div class="commit">' + commitHtml + '</div></section>'
+      + '<footer>Generated from the Analog Learning workshop deck · Created by Marc Watkins · Built collaboratively with Claude (AI disclosure).</footer>'
+      + '</div></body></html>';
+  }
+
+  downloadHTML = () => {
+    const html = this.buildSummaryDoc();
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'analog-learning-my-responses.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  };
+
+  printSummary = () => {
+    const html = this.buildSummaryDoc();
+    let frame = document.getElementById('__alSummaryFrame');
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.id = '__alSummaryFrame';
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;';
+    document.body.appendChild(frame);
+    const doc = frame.contentWindow.document;
+    doc.open();
+    doc.write(html);
+    doc.close();
+    setTimeout(() => { try { frame.contentWindow.focus(); frame.contentWindow.print(); } catch (e) {} }, 650);
+  };
+
+  savePDF = () => this.printSummary();
+
+  renderVals() {
+    const dots = this.state.dots.map((d) => ({
+      left: d.x + '%',
+      top: 'calc(50% + ' + d.y + 'px)'
+    }));
+    const tallyRows = this.TALLY.map((r) => {
+      const n = this.state.tally[r.key] || 0;
+      return { key: r.key, label: r.label, count: n, bar: Math.min(n, 22) * 36 + 'px' };
+    });
+    const looks = {
+      protect: { bg: '#1B2A4A', fg: '#F7F3EC', border: '1.5px solid #1B2A4A', state: 'protect' },
+      open: { bg: '#A33B2E', fg: '#F7F3EC', border: '1.5px solid #A33B2E', state: 'open to AI' },
+      depends: { bg: '#C29032', fg: '#26231E', border: '1.5px solid #C29032', state: 'it depends' }
+    };
+    const chips = this.CHIPS.map((c) => {
+      const s = this.state.sorts[c.key];
+      const look = s ? looks[s] : { bg: '#FFFDF8', fg: '#26231E', border: '1.5px solid #C9C2B4', state: 'tap to sort' };
+      return { key: c.key, label: c.label, bg: look.bg, fg: look.fg, border: look.border, state: look.state };
+    });
+    const syncColors = { local: '#C9C2B4', connecting: '#C29032', live: '#3A8A5C', error: '#A33B2E' };
+    const syncLabels = { local: 'Local only', connecting: 'Connecting…', live: 'Live sync on', error: 'Sync offline' };
+    return {
+      dots, tallyRows, chips,
+      commitP1: this.state.commit.p1 || '',
+      commitP2: this.state.commit.p2 || '',
+      commitP3: this.state.commit.p3 || '',
+      syncDotColor: syncColors[this.state.syncStatus] || '#C9C2B4',
+      syncLabel: syncLabels[this.state.syncStatus] || 'Local only',
+      addDot: this.addDot,
+      clearDots: this.clearDots,
+      bumpTally: this.bumpTally,
+      resetTally: this.resetTally,
+      cycleSort: this.cycleSort,
+      resetSorts: this.resetSorts,
+      onCommit: this.onCommit,
+      downloadHTML: this.downloadHTML,
+      savePDF: this.savePDF,
+      printSummary: this.printSummary
+    };
+  }
+}
+</script>
+</body>
+</html>
